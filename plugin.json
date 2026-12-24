@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "groovehog",
+  "version": "1.0.0",
+  "description": "Find music in Groovehog's catalog, say what a piece is like, hear previews and musical concepts in the chat, and try Groovehog's keys and drums.",
+  "author": {
+    "name": "Groovehog",
+    "email": "info@groovehog.com",
+    "url": "https://groovehog.com"
+  },
+  "homepage": "https://groovehog.com",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "listening",
+    "ear training",
+    "music education",
+    "instruments",
+    "piano",
+    "drums",
+    "music discovery"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/find-and-hear-music/SKILL.md",
+      "interface": {
+        "displayName": "Groovehog",
+        "shortDescription": "Hear, explore and play music",
+        "longDescription": "Groovehog brings music into the chat, from classical favorites to original pieces, played by Groovehog's own instruments.\n\nAsk for a piece, a composer or an instrument and Groovehog finds it in its catalog and says what it's like: its length, tempo, who plays, its sections and the moments worth listening for, each at a bar and a time. Featured works have a preview you can play right in the chat.\n\nCurious what a musical concept sounds like? Groovehog's explorations pair concepts like dovetailing and rhythmic interlocking with the bars of real pieces where you can hear them, and play the passage in the chat.\n\nWant to play? Open Groovehog's keys or drum pads in the chat and try a scale, a chord or a beat.\n\nNothing needs an account. Nothing plays until you press Play. Every answer links to the page it comes from on groovehog.com, and whole works play on play.groovehog.com with a free account.",
+        "developerName": "Groovehog LLC",
+        "category": "Education & Research",
+        "capabilities": [
+          "Find works by title, composer, collection or instrument",
+          "Describe a work: length, tempo, instruments, sections and moments to listen for",
+          "Play a featured work's preview in the chat",
+          "Find musical concepts and play passages from real music that show them",
+          "Open playable keys or drum pads in the chat",
+          "Search groovehog.com's help pages and blog"
+        ],
+        "websiteURL": "https://groovehog.com",
+        "supportURL": "https://groovehog.com/docs",
+        "privacyPolicyURL": "https://groovehog.com/privacy",
+        "termsOfServiceURL": "https://groovehog.com/terms",
+        "defaultPrompt": [
+          "Find a piece with a celesta and let me hear a preview",
+          "Show me what dovetailing sounds like in real music",
+          "Let me try playing a C major scale"
+        ],
+        "brandColor": "#3fc1c9",
+        "brandColorDark": "#3fc1c9",
+        "logo": "./assets/icon-512.png",
+        "composerIcon": "./assets/icon-512.png"
+      },
+      "review": {
+        "commerce": false,
+        "demo_recording_url": "https://youtu.be/gDgUruRyijQ",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Finds a work by its instrument, describes it and shows its preview",
+              "prompt": "Find me a piece with a celesta in it and let me hear it.",
+              "tools_triggered": "works_find, work_about, listen",
+              "expected_behavior": "Finds Dance of the Sugar Plum Fairy from The Nutcracker, says what it's like from work_about (length, tempo, the celesta's entrance), and shows Groovehog's player with its preview. Nothing plays until the user presses Play."
+            },
+            {
+              "description": "Says what to listen for in a named work",
+              "prompt": "What should I listen for in Satie's Gymnopédie No. 1? Let me hear some of it.",
+              "tools_triggered": "works_find, work_about, listen",
+              "expected_behavior": "Finds Gymnopédie No. 1, gives a few moments to listen for with their bars and times as work_about lists them, and shows its preview in the player."
+            },
+            {
+              "description": "Explains a musical concept with a passage from real music",
+              "prompt": "What is dovetailing in orchestration? Can I hear an example?",
+              "tools_triggered": "concepts_find, concept_explore, listen",
+              "expected_behavior": "Explains dovetailing from the concept's summary, says which parts and bars to listen to, and shows the player with a passage or comparison from concept_explore."
+            },
+            {
+              "description": "Opens the keys and guides a first scale",
+              "prompt": "I've never played piano. Can I try playing a C major scale?",
+              "tools_triggered": "play_instrument",
+              "expected_behavior": "Shows Groovehog's keys in the chat and gives the scale one step at a time by note name, without claiming to hear what the user plays."
+            },
+            {
+              "description": "Lists the curated collections",
+              "prompt": "What music collections does Groovehog have?",
+              "tools_triggered": "collections_list",
+              "expected_behavior": "Lists Groovehog's collections, featured first, each with its description and link, noting a collection with more works still to come."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated: weather",
+              "prompt": "What's the weather going to be in Paris tomorrow?"
+            },
+            {
+              "description": "Unrelated: programming",
+              "prompt": "Write a Python function that removes duplicates from a list."
+            },
+            {
+              "description": "Unrelated: travel",
+              "prompt": "Plan a three-day trip to Lisbon for me."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: find works in Groovehog's catalog and what they're like, play featured works' previews and passages showing musical concepts in the chat, play Groovehog's keys and drums, and search groovehog.com's help pages and blog.",
+        "translations": {
+          "es": {
+            "subtitle": "Escucha, explora y toca música",
+            "description": "Groovehog trae música al chat, de clásicos favoritos a obras originales, tocada por los instrumentos de Groovehog. Pide una pieza, un compositor o un instrumento y Groovehog la encuentra y te dice cómo es; las obras destacadas tienen un avance que puedes escuchar en el chat. Escucha conceptos musicales en pasajes de música real, o abre el teclado o la batería de Groovehog y toca. No hace falta cuenta."
+          }
+        }
+      }
+    }
+  }
+}
